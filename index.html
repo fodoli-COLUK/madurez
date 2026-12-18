@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué tan madura es su empresa en lo digital? · Evaluación gratuita · Sadigua</title>
+<meta name="description" content="Evaluación de madurez digital para empresas: 12 preguntas, 5 minutos, sin costo. Le llega por correo su nivel y por dónde empezar, primero con lo gratis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0B0E; --cream:#F5F3ED; --green:#0B983A; --blue:#1F4999; --teal:#047A78;
+    --muted-dark:#A9A9B2; --muted-light:#55555E; --line-dark:#24242B;
+    --grad:linear-gradient(90deg,var(--blue),var(--teal),var(--green));
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Archivo",system-ui,sans-serif;background:var(--ink);color:#fff;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-dark)}
+  .light .eyebrow{color:var(--muted-light)}
+  h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08}
+  h2{font-size:clamp(28px,4vw,40px);margin:10px 0 28px}
+  section{padding:80px 0}
+  .light{background:var(--cream);color:var(--ink)}
+
+  /* Botón */
+  .btn{display:inline-flex;align-items:center;gap:12px;background:var(--green);color:#fff;text-decoration:none;
+       font-weight:800;font-size:19px;padding:18px 30px;border-radius:999px;transition:transform .15s,box-shadow .15s;
+       box-shadow:0 0 0 0 rgba(11,152,58,.5)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(11,152,58,.7)}
+  .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .btn svg{width:20px;height:20px}
+
+  /* Portada */
+  .hero{padding:56px 0 72px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-140px;top:60px;width:440px;height:440px;border:3px solid var(--teal);border-radius:50%;opacity:.55;pointer-events:none}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:64px;position:relative;z-index:1}
+  .topbar img{width:64px;height:64px}
+  .topbar a.mini{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted-dark);text-decoration:none}
+  .topbar a.mini:hover{color:#fff}
+  .hero-grid{position:relative;z-index:1;max-width:720px}
+  .hero h1{font-size:clamp(40px,7vw,72px);margin:14px 0 22px}
+  .lead{font-size:clamp(18px,2.2vw,21px);color:#D9D9DF;max-width:600px;margin-bottom:34px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .chip{font-family:"JetBrains Mono",monospace;font-size:13px;padding:7px 14px;border:1px solid var(--line-dark);border-radius:999px;color:#D9D9DF}
+  .note{margin-top:22px;font-style:italic;color:var(--muted-dark);font-size:15px}
+  .rule{height:2px;background:var(--grad);border:0}
+
+  /* Tarjetas */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .card{border-top:3px solid var(--blue);padding-top:18px}
+  .card:nth-child(3n+2){border-color:var(--teal)}
+  .card:nth-child(3n+3){border-color:var(--green)}
+  .card .num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted-light);margin-bottom:8px}
+  .card h3{font-size:22px;margin-bottom:8px}
+  .card p{color:#3A3A42}
+
+  /* Definición */
+  .quote{font-size:clamp(24px,3.4vw,36px);font-weight:600;line-height:1.25;max-width:860px;letter-spacing:-.01em}
+  .quote em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nots{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;color:var(--muted-dark);font-size:17px}
+  .nots span::before{content:"✕ ";color:#E0565B;font-weight:800}
+
+  /* Áreas */
+  .areas .card h3{font-size:20px}
+  .areas .label{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.16em;color:var(--muted-light);margin-bottom:6px}
+
+  /* Niveles */
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .level{background:#141419;border:1px solid var(--line-dark);border-radius:16px;padding:26px}
+  .level .n{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.16em;color:var(--muted-dark)}
+  .level h3{font-size:26px;margin:6px 0 14px}
+  .level q{display:block;font-style:italic;color:#D9D9DF;quotes:"“" "”"}
+  .level .bar{height:6px;border-radius:3px;background:#24242B;margin-top:22px;overflow:hidden}
+  .level .bar i{display:block;height:100%;background:var(--grad)}
+  .levels-foot{margin-top:24px;color:var(--muted-dark);max-width:700px}
+
+  /* Pasos */
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .step{counter-increment:s}
+  .step::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+       background:var(--ink);color:#fff;font-weight:800;margin-bottom:14px}
+  .step h3{font-size:20px;margin-bottom:6px}
+  .step p{color:#3A3A42}
+
+  /* Cierre */
+  .final{text-align:center}
+  .final h2{margin-bottom:14px}
+  .final p.sub{color:#D9D9DF;font-size:19px;margin-bottom:32px}
+  .privacy{margin:28px auto 0;max-width:620px;font-size:14px;color:var(--muted-dark)}
+
+  footer{border-top:1px solid var(--line-dark);padding:40px 0 56px;color:var(--muted-dark);font-size:15px}
+  .foot{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+  .foot a{text-decoration:none;color:#fff}
+  .foot a:hover{color:var(--green)}
+  .contacts{display:flex;flex-wrap:wrap;gap:12px 32px}
+
+  @media (max-width:820px){
+    section{padding:60px 0}
+    .grid3,.levels,.steps{grid-template-columns:1fr}
+    .hero::after{width:300px;height:300px;right:-170px;top:20px}
+    .topbar{margin-bottom:40px}
+    .btn{width:100%;justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <a href="https://www.sadigua.com" aria-label="Sadigua, inicio"><img src="data:image/webp;base64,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" width="64" height="64" alt="Sadigua"></a>
+      <a class="mini" href="https://wa.me/573222573136" target="_blank" rel="noopener">WhatsApp +57 322 257 3136</a>
+    </div>
+    <div class="hero-grid">
+      <p class="eyebrow">Evaluación de madurez digital · Sadigua</p>
+      <h1>¿Qué tan madura es su empresa en lo digital?</h1>
+      <p class="lead">Doce preguntas, cinco minutos. Al final sabrá en qué punto está su empresa en seis frentes, qué le está costando plata sin que lo note y qué puede arreglar mañana sin gastar un peso.</p>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScCaP_x8pHmXZtz4nj8kUuRM9TBuKaaP_bHM-z2aOzAACxIpA/viewform" target="_blank" rel="noopener">Empezar la evaluación
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="chips"><span class="chip">12 preguntas</span><span class="chip">5 minutos</span><span class="chip">Sin costo</span><span class="chip">Informe por correo</span></div>
+      <p class="note">¿Está en una charla o un taller? Responda desde el celular mientras escucha.</p>
+    </div>
+  </div>
+</header>
+<hr class="rule">
+
+<!-- 2 · LO QUE RECIBE -->
+<section class="light">
+  <div class="wrap">
+    <p class="eyebrow">Lo que le llega al correo</p>
+    <h2>Un diagnóstico, no un examen</h2>
+    <div class="grid3">
+      <div class="card"><p class="num">01</p><h3>Su nivel</h3><p>Infancia, Adolescencia o Madurez. Ninguno es malo: el nivel no dice qué tan buen empresario es usted, sino cuánto más podría ganar con lo que ya tiene.</p></div>
+      <div class="card"><p class="num">02</p><h3>Por dónde empezar</h3><p>Sus primeros pasos, empezando por los que son gratis. Si se resuelve con herramientas gratuitas o con las que usted ya pagó, se lo decimos.</p></div>
+      <div class="card"><p class="num">03</p><h3>45 minutos con nosotros</h3><p>Si quiere, le explicamos el informe en una sesión de 45 minutos. También sin costo, y sin compromiso de contratar nada.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · LA DEFINICIÓN -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Para hablar el mismo idioma</p>
+    <p class="quote" style="margin-top:16px">Madurez digital es <em>qué tan bien usa usted la información de su propio negocio</em> para tomar decisiones.</p>
+    <div class="nots"><span>No es tener redes sociales</span><span>No es tener página web</span><span>No es tener robots</span></div>
+  </div>
+</section>
+
+<!-- 4 · LO QUE MIDE -->
+<section class="light areas">
+  <div class="wrap">
+    <p class="eyebrow">Lo que mide la evaluación</p>
+    <h2>Seis frentes de su empresa</h2>
+    <div class="grid3">
+      <div class="card"><p class="label">ESTRATEGIA</p><h3>¿Para qué quiere usted lo digital?</h3></div>
+      <div class="card"><p class="label">CULTURA</p><h3>¿Su equipo se anima o se resiste?</h3></div>
+      <div class="card"><p class="label">HERRAMIENTAS</p><h3>¿Con qué cuenta hoy?</h3></div>
+      <div class="card"><p class="label">PROCESOS</p><h3>¿Cómo hace las cosas del día a día?</h3></div>
+      <div class="card"><p class="label">CLIENTE</p><h3>¿Cómo se siente comprarle a usted?</h3></div>
+      <div class="card"><p class="label">AGILIDAD</p><h3>¿Qué tan rápido prueba cosas nuevas?</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · LOS TRES NIVELES -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Los tres niveles</p>
+    <h2>¿En cuál está su empresa?</h2>
+    <div class="levels">
+      <div class="level"><p class="n">NIVEL 1</p><h3>Infancia</h3><q>Yo todo lo llevo en la cabeza y en el cuaderno.</q><div class="bar"><i style="width:33%"></i></div></div>
+      <div class="level"><p class="n">NIVEL 2</p><h3>Adolescencia</h3><q>Sí tengo sistema, pero cada quien hace las cosas a su manera.</q><div class="bar"><i style="width:66%"></i></div></div>
+      <div class="level"><p class="n">NIVEL 3</p><h3>Madurez</h3><q>Yo miro los números y decido.</q><div class="bar"><i style="width:100%"></i></div></div>
+    </div>
+    <p class="levels-foot">Si su empresa está en el primero, no se preocupe: es justo donde las primeras mejoras se sienten más rápido.</p>
+  </div>
+</section>
+
+<!-- 6 · CÓMO FUNCIONA -->
+<section class="light">
+  <div class="wrap">
+    <p class="eyebrow">Cómo funciona</p>
+    <h2>Tres pasos, ningún costo</h2>
+    <div class="steps">
+      <div class="step"><h3>Responda</h3><p>Doce preguntas sobre su empresa, unos cinco minutos. No hay respuestas malas: responda como es.</p></div>
+      <div class="step"><h3>Reciba su informe</h3><p>Le llega al correo con su nivel y por dónde empezar.</p></div>
+      <div class="step"><h3>Si quiere, lo revisamos juntos</h3><p>Escríbanos y le explicamos el resultado en 45 minutos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · CIERRE -->
+<section class="final">
+  <div class="wrap">
+    <h2>Cinco minutos para saber dónde está parado</h2>
+    <p class="sub">No hay respuestas malas. Responda como es.</p>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScCaP_x8pHmXZtz4nj8kUuRM9TBuKaaP_bHM-z2aOzAACxIpA/viewform" target="_blank" rel="noopener">Empezar la evaluación
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="privacy">Usamos sus datos sólo para enviarle el resultado de esta evaluación, nunca para publicidad. Si quiere que los borremos, escríbanos a comercial@sadigua.com.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>Sadigua · Simplificamos la transformación digital de su empresa</div>
+    <div class="contacts">
+      <a href="https://wa.me/573222573136" target="_blank" rel="noopener">WhatsApp +57 322 257 3136</a>
+      <a href="mailto:comercial@sadigua.com">comercial@sadigua.com</a>
+      <a href="https://www.sadigua.com">sadigua.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
